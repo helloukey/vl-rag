@@ -116,7 +116,8 @@ export async function runWorker(services: Services, signal: AbortSignal): Promis
       const didWork = await processNextVersion(services);
       if (didWork) continue;
     } catch (err) {
-      logger.error({ err: { name: (err as Error)?.name, message: (err as Error)?.message } }, "worker loop error");
+      // No message: Postgres errors can quote row values (e.g. a document name in a key violation).
+      logger.error({ err: { name: (err as Error)?.name, code: (err as { code?: string })?.code } }, "worker loop error");
     }
     await new Promise((r) => setTimeout(r, config.WORKER_POLL_MS));
   }
