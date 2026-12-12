@@ -137,15 +137,15 @@ v2 current (spec US3).
 
 ### Tests for User Story 3 ⚠️
 
-- [ ] T050 [P] [US3] Versioning integration test: upload v1, ask → cites v1; upload v2 and, before worker runs, ask → still cites v1 and document status `ready_new_version_processing`; run worker → ask cites only v2, zero passages of v1 remain in DB, old citation reports `state: superseded` with `versionNumber: 1` and no text; upload corrupt v3 → `failed`, v2 still current; second pending upload → `409 version_pending`; same-name `POST /documents` → `409 name_exists {documentId}`, with `asNewDocument=true` → new document, in `backend/tests/integration/versioning.test.ts`
+- [X] T050 [P] [US3] Versioning integration test: upload v1, ask → cites v1; upload v2 and, before worker runs, ask → still cites v1 and document status `ready_new_version_processing`; run worker → ask cites only v2, zero passages of v1 remain in DB, old citation reports `state: superseded` with `versionNumber: 1` and no text; upload corrupt v3 → `failed`, v2 still current; second pending upload → `409 version_pending`; same-name `POST /documents` → `409 name_exists {documentId}`, with `asNewDocument=true` → new document, in `backend/tests/integration/versioning.test.ts`
 
 ### Implementation for User Story 3
 
-- [ ] T051 [US3] Implement `POST /documents/:id/versions` (`version_number` = max + 1, `409 version_pending` if one is queued/processing) and the same-name check on `POST /documents` (`409 name_exists {documentId}` unless `asNewDocument=true`) in `backend/src/api/routes/documents.ts` and `backend/src/ingest/intake.ts`
-- [ ] T052 [US3] Extend activation: in one tx lock the document, set `current_version_id` to the new version, `DELETE` the previous version (cascade removes its passages/embeddings; citations' `passage_id` → NULL, `document_id` kept → superseded), in `backend/src/worker/activate.ts`
-- [ ] T053 [US3] Derive `state` for citations (`live` / `superseded` / `deleted` per data-model.md table) and include `versionNumber` in `GET /conversations/:id`, in `backend/src/rag/citations.ts`
-- [ ] T054 [P] [US3] Document detail page with version history, "Upload new version" action, pending/failed version banner with reason, in `frontend/src/app/(app)/documents/[id]/page.tsx`
-- [ ] T055 [US3] Same-name prompt in upload dialog: on `409 name_exists` ask "New version of <name>" vs "Separate document" and retry accordingly, in `frontend/src/components/UploadDialog.tsx`
+- [X] T051 [US3] Implement `POST /documents/:id/versions` (`version_number` = max + 1, `409 version_pending` if one is queued/processing) and the same-name check on `POST /documents` (`409 name_exists {documentId}` unless `asNewDocument=true`) in `backend/src/api/routes/documents.ts` and `backend/src/ingest/intake.ts`
+- [X] T052 [US3] Extend activation: in one tx lock the document, set `current_version_id` to the new version, `DELETE` the previous version (cascade removes its passages/embeddings; citations' `passage_id` → NULL, `document_id` kept → superseded), in `backend/src/worker/activate.ts`
+- [X] T053 [US3] Derive `state` for citations (`live` / `superseded` / `deleted` per data-model.md table) and include `versionNumber` in `GET /conversations/:id`, in `backend/src/rag/citations.ts`
+- [X] T054 [P] [US3] Document detail page with version history, "Upload new version" action, pending/failed version banner with reason, in `frontend/src/app/(app)/documents/[id]/page.tsx`
+- [X] T055 [US3] Same-name prompt in upload dialog: on `409 name_exists` ask "New version of <name>" vs "Separate document" and retry accordingly, in `frontend/src/components/UploadDialog.tsx`
 
 **Checkpoint**: Versioning works independently of US4–US6.
 
