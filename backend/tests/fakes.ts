@@ -93,7 +93,9 @@ export class FakeTranscriber implements PageTranscriber {
 
 export class FakeOverviewModel implements OverviewModel {
   fail = false;
-  async overview(input: { documentName: string }): Promise<DocumentOverview> {
+  lastInput: { documentName: string; headings: string[]; excerpts: string[] } | null = null;
+  async overview(input: { documentName: string; headings: string[]; excerpts: string[] }): Promise<DocumentOverview> {
+    this.lastInput = input;
     if (this.fail) throw new Error("overview failed");
     return {
       summary: `An overview of ${input.documentName}.`,

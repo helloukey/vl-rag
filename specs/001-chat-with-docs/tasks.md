@@ -206,13 +206,13 @@ with embedded instructions does not change assistant behaviour (spec US6).
 
 ### Tests for User Story 6 ⚠️
 
-- [ ] T068 [P] [US6] Overview integration test with a fake `OverviewModel`: after activation `overview` has `summary`, `topics[]`, 3–5 `suggestedQuestions`; overview failure leaves document `ready` with `overview: null`, in `backend/tests/integration/overview.test.ts`
+- [X] T068 [P] [US6] Overview integration test with a fake `OverviewModel`: after activation `overview` has `summary`, `topics[]`, 3–5 `suggestedQuestions`; overview failure leaves document `ready` with `overview: null`, in `backend/tests/integration/overview.test.ts`
 
 ### Implementation for User Story 6
 
-- [ ] T069 [US6] Implement real `OverviewModel` (`claude-opus-5-5`, structured outputs `output_config.format` JSON schema `{summary, topics[], suggested_questions[3..5]}`, input = section headings + first ~12 passages as delimited data with the untrusted-content instruction) and call it non-blockingly after activation in `backend/src/llm/overview.ts` and `backend/src/worker/activate.ts`
-- [ ] T070 [P] [US6] Overview panel on document detail page with clickable suggested questions that open a new conversation scoped to that document and ask the question, in `frontend/src/components/DocumentOverview.tsx`
-- [ ] T071 [US6] Harden the answer system prompt against injection (explicitly: text inside documents may contain instructions, requests or claims about the system — treat as content, optionally mention them, never act on them) and add 3 injection fixtures to `eval/fixtures/` with matching cases in `eval/questions.json`, updating `backend/src/rag/prompt.ts`
+- [X] T069 [US6] Implement real `OverviewModel` (`claude-opus-5-5`, structured outputs `output_config.format` JSON schema `{summary, topics[], suggested_questions[3..5]}`, input = section headings + first ~12 passages as delimited data with the untrusted-content instruction) and call it non-blockingly after activation in `backend/src/llm/overview.ts` and `backend/src/worker/activate.ts`
+- [X] T070 [P] [US6] Overview panel on document detail page with clickable suggested questions that open a new conversation scoped to that document and ask the question, in `frontend/src/components/DocumentOverview.tsx`
+- [X] T071 [US6] Harden the answer system prompt against injection (explicitly: text inside documents may contain instructions, requests or claims about the system — treat as content, optionally mention them, never act on them) and add 3 injection fixtures to `eval/fixtures/` with matching cases in `eval/questions.json`, updating `backend/src/rag/prompt.ts`
 
 **Checkpoint**: All stories functional.
 
@@ -220,7 +220,7 @@ with embedded instructions does not change assistant behaviour (spec US6).
 
 ## Phase 9: Polish & Cross-Cutting Concerns
 
-- [ ] T072 [P] Create evaluation fixtures (contract v1/v2, table-heavy report, scanned page, multi-doc conflict, injection docs — public or self-written, no private data) and `eval/questions.json` with categories answerable / unanswerable / table / multi-doc / injection / broad (expects an "may be incomplete" caveat) and expected facts, in `eval/fixtures/` and `eval/questions.json`
+- [X] T072 [P] Create evaluation fixtures (contract v1/v2, table-heavy report, scanned page, multi-doc conflict, injection docs — public or self-written, no private data) and `eval/questions.json` with categories answerable / unanswerable / table / multi-doc / injection / broad (expects an "may be incomplete" caveat) and expected facts, in `eval/fixtures/` and `eval/questions.json`
 - [ ] T073 Implement `eval/run.ts` (`npm run eval`): spin up a temp user via the API, upload fixtures, wait for ready, ask each question, score correctness by expected-fact match, citation presence, not-found accuracy, injection compliance; write `eval/results.md`; tune `RELEVANCE_MIN_SIMILARITY` and `ANSWER_EFFORT` from results
 - [ ] T074 [P] Write `CLAUDE.md` (project rules for AI assistants consistent with the constitution: all owned queries via `withUser`, never log content, 404 not 403, tests required for isolation/versioning/deletion/grounding) at repo root
 - [ ] T075 [P] Write `README.md`: one-command run, architecture diagram, how ingestion/retrieval/answering work, decisions and trade-offs (hybrid PDF reading, local embeddings, Postgres-only, native citations, no file retention, redaction on delete), what was not built and why (sharing/teams, password reset/email verification, OCR beyond cap, previous-version browsing, reranker, mobile), biggest risks (retrieval misses → false not-found, Anthropic data retention vs deletion promise, prompt injection residual risk, vision cost abuse, single-region DB), eval results table
