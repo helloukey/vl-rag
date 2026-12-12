@@ -23,4 +23,5 @@ export const logger = pino({
     ],
     censor: "[redacted]",
   },
-});
+  // Tests capture output through process.stdout; production writes straight to fd 1.
+}, config.NODE_ENV === "test" ? process.stdout : undefined);

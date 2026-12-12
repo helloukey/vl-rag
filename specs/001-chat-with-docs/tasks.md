@@ -114,15 +114,15 @@ calls and deletes against A's items all fail as not found (spec US2).
 
 ### Tests for User Story 2 ⚠️
 
-- [ ] T044 [P] [US2] Isolation integration test covering every route in contracts/api.md: B gets 404 for A's document, version upload, passage, conversation, message post, delete; B's question about A's marker phrase returns `not_found` with no A passage retrieved; B's `POST /conversations` with A's document ids in `documentScope` → `400 invalid_input`; unauthenticated requests → 401, in `backend/tests/integration/isolation.test.ts`
-- [ ] T045 [P] [US2] RLS defence-in-depth test: as `app_user`, query passages/documents with `app.user_id` set to B (and unset) using raw SQL without owner filters, assert zero rows of A, in `backend/tests/integration/rls.test.ts`
-- [ ] T046 [P] [US2] Log hygiene test: capture logger output during upload + ask, assert marker phrase from the document and question never appears, in `backend/tests/integration/logging.test.ts`
+- [X] T044 [P] [US2] Isolation integration test covering every route in contracts/api.md: B gets 404 for A's document, version upload, passage, conversation, message post, delete; B's question about A's marker phrase returns `not_found` with no A passage retrieved; B's `POST /conversations` with A's document ids in `documentScope` → `400 invalid_input`; unauthenticated requests → 401, in `backend/tests/integration/isolation.test.ts`
+- [X] T045 [P] [US2] RLS defence-in-depth test: as `app_user`, query passages/documents with `app.user_id` set to B (and unset) using raw SQL without owner filters, assert zero rows of A, in `backend/tests/integration/rls.test.ts`
+- [X] T046 [P] [US2] Log hygiene test: capture logger output during upload + ask, assert marker phrase from the document and question never appears, in `backend/tests/integration/logging.test.ts`
 
 ### Implementation for User Story 2
 
-- [ ] T047 [US2] Ensure every route resolves ids with `withUser` and maps missing rows to `NotFoundError` (no 403 anywhere); validate `documentScope` ids belong to the caller in `backend/src/api/routes/conversations.ts`
-- [ ] T048 [US2] Audit the worker for isolation: no query in `backend/src/worker/` touches owned tables outside `withUser(owner_id, …)` other than `claim_next_version()` / `list_live_temp_paths()`; add a test in `backend/tests/integration/isolation.test.ts` that a job for user A cannot read or write user B's rows even if handed B's document id
-- [ ] T049 [US2] Frontend not-found page for documents/conversations (same view for foreign and missing ids) in `frontend/src/app/(app)/not-found.tsx`
+- [X] T047 [US2] Ensure every route resolves ids with `withUser` and maps missing rows to `NotFoundError` (no 403 anywhere); validate `documentScope` ids belong to the caller in `backend/src/api/routes/conversations.ts`
+- [X] T048 [US2] Audit the worker for isolation: no query in `backend/src/worker/` touches owned tables outside `withUser(owner_id, …)` other than `claim_next_version()` / `list_live_temp_paths()`; add a test in `backend/tests/integration/isolation.test.ts` that a job for user A cannot read or write user B's rows even if handed B's document id
+- [X] T049 [US2] Frontend not-found page for documents/conversations (same view for foreign and missing ids) in `frontend/src/app/(app)/not-found.tsx`
 
 **Checkpoint**: US1 + US2 = shippable private MVP.
 
