@@ -1,7 +1,7 @@
 name: docchat
 
 x-backend-env: &backend-env
-  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:?Set ANTHROPIC_API_KEY in .env}
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
   DATABASE_URL: postgres://app_user:${APP_DB_PASSWORD:-docchat-app-local}@db:5432/docchat
   DATABASE_URL_MIGRATOR: postgres://docchat:${POSTGRES_PASSWORD:-docchat-local}@db:5432/docchat
   APP_DB_PASSWORD: ${APP_DB_PASSWORD:-docchat-app-local}
