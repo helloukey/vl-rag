@@ -1,0 +1,9 @@
+node_modules/
+dist/
+build/
+.next/
+coverage/
+package-lock.json
+specs/
+.specify/
+.claude/

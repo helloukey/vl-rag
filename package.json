@@ -1,0 +1,24 @@
+{
+  "name": "vl-rag",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "workspaces": ["packages/shared", "backend", "frontend"],
+  "scripts": {
+    "build": "npm -w @vl/shared run build && npm -w backend run build && npm -w frontend run build",
+    "dev": "npm -w @vl/shared run build && concurrently -n api,worker,web \"npm -w backend run dev:api\" \"npm -w backend run dev:worker\" \"npm -w frontend run dev\"",
+    "test": "npm -w @vl/shared run build && npm -w backend test",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "eval": "tsx eval/run.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "concurrently": "^9.2.0",
+    "eslint": "^9.39.0",
+    "prettier": "^3.6.0",
+    "tsx": "^4.20.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.46.0"
+  }
+}

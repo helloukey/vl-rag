@@ -1,0 +1,28 @@
+# dependencies & builds
+node_modules/
+dist/
+build/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+
+# env & secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# runtime data
+tmp/
+uploads/
+.model-cache/
+*.log
+
+# editors / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.tmp
