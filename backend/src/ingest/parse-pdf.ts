@@ -29,7 +29,8 @@ interface Line {
 export async function openPdf(data: Uint8Array): Promise<PDFDocumentProxy> {
   try {
     return await getDocument({
-      data,
+      // pdf.js rejects Node Buffers and may transfer the array, so give it its own plain copy.
+      data: new Uint8Array(data),
       disableFontFace: true,
       useSystemFonts: false,
       verbosity: 0,
