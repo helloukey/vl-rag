@@ -39,6 +39,12 @@ docker compose up -d db && npm ci && npm test
 npm run eval        # writes eval/results.md
 ```
 
+**Latest eval** ([full results](eval/results.md)): 24/24 questions passed across versioning,
+tables, a scanned page, conflicting documents, three prompt-injection documents and five
+unanswerable questions. All 19 answerable questions were answered with citations, with 0 false
+refusals; the median time to first token was 0.7 s. The fixtures are small and self-written, so
+treat this as a regression check, not a quality benchmark.
+
 **Local development** without containers for the app: `docker compose up -d db`, then uncomment
 the local URLs in `.env` and run `npm run dev`.
 
@@ -181,9 +187,12 @@ intended trade.
    passage, and the answer becomes "not found". This is the safe failure, but users may
    conclude the information isn't there. The UI says "I couldn't find an answer to this in your
    documents" and suggests rephrasing, not "this isn't in your documents".
-6. **Cost abuse.** Uploads and questions are rate-limited per user, and transcription is capped
+6. **Throughput.** One worker processes uploads one at a time and writes each overview before
+   starting the next document, so a batch of uploads queues up. More worker containers can run
+   side by side; overview generation should move off the critical path.
+7. **Cost abuse.** Uploads and questions are rate-limited per user, and transcription is capped
    per document. There is no billing or quota system yet.
-7. **A known dependency advisory.** `npm audit` reports a high-severity issue in the `postcss`
+8. **A known dependency advisory.** `npm audit` reports a high-severity issue in the `postcss`
    copy bundled inside Next.js 15. It affects build-time CSS processing of untrusted CSS, which
    this app doesn't do. It is fixed by the next Next.js major version.
 
