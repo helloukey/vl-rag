@@ -12,7 +12,9 @@ export async function getCurrentUser(): Promise<User | null> {
     const res = await fetch(`${API}/auth/me`, { headers: { cookie: `sid=${sid}` }, cache: "no-store" });
     if (!res.ok) return null;
     return ((await res.json()) as { user: User }).user;
-  } catch {
+  } catch (err) {
+    // An unreachable API must be visible in logs, not look like "signed out".
+    console.error("session check failed: API unreachable at", API, (err as Error)?.name);
     return null;
   }
 }

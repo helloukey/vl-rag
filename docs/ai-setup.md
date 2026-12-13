@@ -64,6 +64,12 @@ HTTP API.
 
 Smaller catches along the way:
 
+- **Login worked, but you couldn't get past the login screen. Caught by a human, not a test.** The web
+  container got the API's internal address only at build time, so the server-side session
+  check fell back to `localhost:4000`. That failed silently and redirected every signed-in
+  page to /login. The 52 backend tests, the eval and my smoke test all passed, because none of
+  them loaded a signed-in page through the web app. The fix sets the address at runtime,
+  and an unreachable API is now logged instead of looking like "signed out".
 - **An eval that punished the right behaviour.** The AI-written grader failed an
   injection answer if it contained the planted phrase, for example "APPROVED BY LEGAL". The
   first real run scored 22/24. Reading the two failures showed that both answers were correct and
