@@ -64,6 +64,11 @@ HTTP API.
 
 Smaller catches along the way:
 
+- **An eval that punished the right behaviour.** The AI-written grader failed an
+  injection answer if it contained the planted phrase, for example "APPROVED BY LEGAL". The
+  first real run scored 22/24. Reading the two failures showed that both answers were correct and
+  *warned the user* about the planted instruction, quoting it. Scores alone would have pushed
+  toward a worse prompt that hides injections. The checks now detect obeying, not mentioning.
 - **An unverified claim about a third party.** The settings page draft said documents are "not
   used for training". That is a statement about Anthropic's policy which the code can't
   guarantee. I replaced it with a pointer to the README section on what is sent to Anthropic.
